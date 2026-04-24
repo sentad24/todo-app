@@ -1,26 +1,120 @@
-@import "tailwindcss";
-
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #050505;
+}
+body{
+  background-color: var(--foreground);
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.main-container{
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  justify-items: center;
+}
+.container{
+  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(0.7rem, 1.4rem, 1.8rem);
+  padding: 10px;
+}
+h1{
+  font-size: clamp(2rem, 4vw, 2.5rem);
+}
+.form-container{
+  display: flex;
+  padding: 0.5rem;
+  margin: 10px;
+  width: 85%;
+  gap: 10px;
+}
+.todoInput{
+  width: 70vw;
+  height:2.5rem;
+  border-radius: 1.5rem;
+  border: none;
+  padding-left: 20px;
+  font-size: 16px;
+}
+.todoInput:focus{
+  outline: none;
+}
+.add-btn{
+  width: 2.5rem;
+  height:2.5rem;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  border: none;
+  background-color: rgb(255, 255, 255);
+  font-size: 2rem;
+}
+.todoListContainer{
+  display: flex;
+  flex-direction: column;
+  width: 85%;
+}
+.checkbox{
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  appearance: none;
+  border: 1.5px solid #ffffff;
+  background-color: #080808;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+
+}
+.checkbox::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 0.15s ease-in-out;
+  background: #ffffff;
+}
+.checkbox:checked::before {
+  transform: scale(1);
+}
+/* .checkbox:checked {
+  width: 8px;
+  height: 8px;
+  background-color: #f8f9fa81;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
+} */
+.checkbox:checked + .text {
+  text-decoration: line-through;
+  color: rgb(255, 255, 255);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.todoItems{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 5px 0 5px ;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+@media (max-width: 360px) {
+  .todoInput{
+    height: 35px;
+    font-size: 14px;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .add-btn{
+    height: 35px;
+    width: 35px;
+  }
+  h1{
+    margin:  10px 0px 0px 0px;
+  }
 }
